@@ -1,0 +1,50 @@
+{
+  "name": "complaintappsrv",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@cap-js/attachments": "^3.8.0",
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.29"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-fioriapp": "cds watch --open ui.complaint.app.fioriapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy complaintappsrv --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "private": true,
+"cds": {
+    "requires": {
+      "attachments": {
+        "kind": "db",
+        "scan": false
+      },
+      "malwareScanner": {
+        "kind": "malwareScanner-mocked"
+      },
+      "[production]": {
+        "auth": "xsuaa",
+        "malwareScanner": {
+          "kind": "malwareScanner-btp"
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/fioriapp"
+  ]
+}
