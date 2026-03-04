@@ -62,12 +62,6 @@ annotate service.complaints with @(
             Label : 'General Information',
             Target : '@UI.FieldGroup#GeneratedGroup',
         },
-        {
-            $Type : 'UI.ReferenceFacet',
-            Label : 'FileAttachments',
-            ID : 'FileAttachments',
-            Target : 'fileattachments/@UI.LineItem#FileAttachments',
-        },
     ],
     UI.LineItem : [
         {
